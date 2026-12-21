@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardiac Output and Stroke Volume Problem Solver</title>
+<style>body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fdeef0;color:#3d1420;line-height:1.55}main{max-width:860px;margin:auto;padding:28px 18px 48px}.card{background:#fff;border:1px solid #f2c9d1;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 4px 18px #0001}h1{font-size:2.05rem;line-height:1.1}.formula{font-size:1.15rem;font-weight:700;background:#fbd9df;padding:14px;border-radius:12px}label{display:block;font-weight:650;margin:14px 0 5px}input,select{width:100%;box-sizing:border-box;padding:11px;border:1px solid #d99aa8;border-radius:9px;font-size:1rem}button{background:#b01e3c;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:18px}#out{white-space:pre-wrap;background:#fff7f8;border-left:5px solid #b01e3c;padding:16px;border-radius:10px;margin-top:18px;min-height:80px}details{margin:10px 0}footer{font-size:.92rem;color:#6e4350}</style></head>
+<body><main><h1>Cardiac Output and Stroke Volume Problem Solver</h1>
+<p>Cardiac output is the volume of blood pumped by a ventricle each minute. It equals stroke volume (volume per beat) multiplied by heart rate (beats per minute).</p>
+<div class="card"><p class="formula">cardiac output = stroke volume × heart rate</p>
+<label for="mode">What do you want to find?</label><select id="mode"><option value="co">Cardiac output from stroke volume and heart rate</option><option value="sv">Stroke volume from cardiac output and heart rate</option><option value="hr">Heart rate from cardiac output and stroke volume</option></select>
+<label for="sv">Stroke volume (cm³ per beat)</label><input id="sv" type="number" step="any" value="70">
+<label for="hr">Heart rate (beats per minute)</label><input id="hr" type="number" step="any" value="72">
+<label for="co">Cardiac output (dm³ per minute)</label><input id="co" type="number" step="any" value="5.04">
+<button onclick="solve()">Solve with worked steps</button><div id="out" aria-live="polite">Choose a mode, then solve.</div></div>
+<div class="card"><h2>Units</h2><p>Stroke volume in cm³ × heart rate gives cm³ per minute. Divide by 1000 to express cardiac output in dm³ per minute (litres per minute). A resting adult is roughly 5 dm³/min.</p>
+<h2>Common mistakes</h2><ul><li>Forgetting the cm³ to dm³ conversion (divide by 1000).</li><li>Confusing stroke volume (per beat) with cardiac output (per minute).</li><li>Using heart rate per second without converting.</li></ul>
+<h2>Practice</h2>
+<details><summary>1. Stroke volume 80 cm³, heart rate 60 bpm. Cardiac output?</summary><p>80 × 60 = 4800 cm³/min = 4.8 dm³/min.</p></details>
+<details><summary>2. Cardiac output 6 dm³/min, heart rate 75 bpm. Stroke volume?</summary><p>6000 cm³/min ÷ 75 = 80 cm³ per beat.</p></details>
+<details><summary>3. Cardiac output 10 dm³/min, stroke volume 100 cm³. Heart rate?</summary><p>10000 ÷ 100 = 100 bpm.</p></details></div>
+<footer><p>Original single-file study tool by samirhail917-collab, released under the MIT licence. Design feedback is credited in the README; please report unclear steps or errors through this repository's Issues page. For study only, not medical advice.</p></footer></main>
+<script>const $=id=>document.getElementById(id);const fmt=x=>Number(x.toFixed(4)).toString();
+function solve(){const mode=$('mode').value,sv=parseFloat($('sv').value),hr=parseFloat($('hr').value),co=parseFloat($('co').value);let lines=[];
+if(mode==='co'){if(!(sv>0&&hr>0))return show('Enter a positive stroke volume and heart rate.');const cm=sv*hr;
+ lines=[`Step 1: cardiac output = stroke volume × heart rate`,`Step 2: cardiac output = ${fmt(sv)} × ${fmt(hr)} = ${fmt(cm)} cm³/min`,`Step 3: convert to dm³/min: ${fmt(cm)} ÷ 1000`,`Answer: ${fmt(cm/1000)} dm³/min.`,`Check: ${fmt(cm)} ÷ ${fmt(hr)} = ${fmt(cm/hr)} cm³ per beat, back to stroke volume.`];}
+else if(mode==='sv'){if(!(co>0&&hr>0))return show('Enter a positive cardiac output and heart rate.');const cm=co*1000,ans=cm/hr;
+ lines=[`Step 1: convert cardiac output: ${fmt(co)} dm³/min = ${fmt(cm)} cm³/min.`,`Step 2: stroke volume = cardiac output ÷ heart rate = ${fmt(cm)} ÷ ${fmt(hr)}`,`Answer: ${fmt(ans)} cm³ per beat.`,`Check: ${fmt(ans)} × ${fmt(hr)} = ${fmt(ans*hr)} cm³/min = ${fmt(ans*hr/1000)} dm³/min.`];}
+else{if(!(co>0&&sv>0))return show('Enter a positive cardiac output and stroke volume.');const cm=co*1000,ans=cm/sv;
+ lines=[`Step 1: convert cardiac output: ${fmt(co)} dm³/min = ${fmt(cm)} cm³/min.`,`Step 2: heart rate = cardiac output ÷ stroke volume = ${fmt(cm)} ÷ ${fmt(sv)}`,`Answer: ${fmt(ans)} beats per minute.`,`Check: ${fmt(sv)} × ${fmt(ans)} = ${fmt(sv*ans)} cm³/min = ${fmt(sv*ans/1000)} dm³/min.`];}
+show(lines.join('\n'));}
+function show(s){$('out').textContent=s;}
+</script></body></html>
